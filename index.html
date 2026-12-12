@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagadala Umadevi | Finance Portfolio</title>
+  <meta name="description" content="Finance portfolio of Pagadala Umadevi, showcasing financial analysis, valuation, financial modelling and Power BI projects.">
+
+  <style>
+    :root {
+      --navy: #142b49;
+      --ink: #171b22;
+      --muted: #596575;
+      --line: #e5e9ef;
+      --light: #f6f8fb;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1080px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+      color: #303b49;
+    }
+
+    nav a:hover { color: #1b65a8; }
+
+    .hero {
+      padding: 90px 0 78px;
+      background: var(--light);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      color: #315d88;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: var(--navy);
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.12;
+      margin: 14px 0;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 690px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 19px;
+      border: 1px solid var(--navy);
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .btn.primary {
+      background: var(--navy);
+      color: white;
+    }
+
+    .btn:hover { opacity: 0.84; }
+
+    section { padding: 68px 0; }
+
+    section:nth-of-type(even) { background: #fbfcfe; }
+
+    .section-title {
+      color: var(--navy);
+      font-size: 27px;
+      margin: 0 0 8px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 720px;
+    }
+
+    .about-text {
+      max-width: 820px;
+      color: #303b49;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 23px;
+      background: white;
+    }
+
+    .card h3 {
+      color: var(--navy);
+      margin: 0 0 9px;
+      font-size: 17px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: #f0f3f7;
+      border: 1px solid #e3e8ef;
+      color: #26384d;
+      border-radius: 4px;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 16px;
+      color: #1d5f9d;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .project-link:hover { text-decoration: underline; }
+
+    .contact-panel {
+      background: var(--navy);
+      color: white;
+      padding: 34px;
+      border-radius: 9px;
+    }
+
+    .contact-panel h3 { margin-top: 0; }
+
+    .contact-panel p { color: #e1e8f0; }
+
+    .contact-panel a {
+      color: white;
+      text-decoration: underline;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px 0;
+      }
+
+      nav { gap: 12px; }
+
+      .hero { padding: 65px 0; }
+
+      .grid { grid-template-columns: 1fr; }
+
+      section { padding: 52px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">Pagadala Umadevi</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Let's Connect</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">Finance | Analysis | Valuation</div>
+      <h1>Pagadala Umadevi</h1>
+      <p>
+        Finance professional with an interest in financial analysis,
+        financial modelling, valuation and investment operations.
+        Exploring how financial data can support better business and
+        investment decisions.
+      </p>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">Explore My Projects</a>
+        <a class="btn" href="#contact">Let's Connect</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-intro">A little about my background and professional interests.</p>
+      <p class="about-text">
+        I have a background in Finance and Business Analytics, with
+        experience supporting payroll, expense tracking, invoice
+        coordination and reconciliation activities. I am interested
+        in developing my career in core finance, with a focus on
+        financial analysis, planning, valuation and investment-related
+        functions.
+      </p>
+      <p class="about-text">
+        I enjoy learning through practical projects, working with
+        financial information and using analytical tools to understand
+        business performance.
+      </p>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Experience</h2>
+      <p class="section-intro">Professional experience and exposure.</p>
+      <div class="card">
+        <h3>Finance & Operations Experience</h3>
+        <p>
+          Experience with payroll and expense tracking, vendor invoice
+          coordination, budgeting support and reconciliation-related
+          activities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills & Areas of Interest</h2>
+      <p class="section-intro">Tools, analytical capabilities and finance domains I am developing.</p>
+
+      <div class="tag-list">
+        <span class="tag">Financial Analysis</span>
+        <span class="tag">Financial Modelling</span>
+        <span class="tag">DCF Valuation</span>
+        <span class="tag">Relative Valuation</span>
+        <span class="tag">Financial Reporting</span>
+        <span class="tag">Ratio Analysis</span>
+        <span class="tag">FP&A</span>
+        <span class="tag">Advanced Excel</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Power Query</span>
+        <span class="tag">DAX</span>
+        <span class="tag">Investment Banking</span>
+        <span class="tag">Fund Accounting</span>
+        <span class="tag">Investment Performance Operations</span>
+        <span class="tag">Corporate Actions</span>
+        <span class="tag">Trade Lifecycle</span>
+        <span class="tag">Clearing & Settlement</span>
+        <span class="tag">Financial Forecasting</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Finance Projects</h2>
+      <p class="section-intro">
+        Practical work across financial modelling, valuation and data analytics.
+      </p>
+
+      <div class="grid">
+
+        <div class="card">
+          <h3>Tata Motors Passenger Vehicles</h3>
+          <p>
+            Financial analysis project focused on understanding
+            company performance and key financial indicators.
+          </p>
+          <a class="project-link" href="https://github.com/umadevi-financial-analyst?tab=repositories" target="_blank" rel="noopener noreferrer">Explore project repositories ↗</a>
+        </div>
+
+        <div class="card">
+          <h3>Nestlé – Financial Modelling</h3>
+          <p>
+            Financial modelling and valuation work involving
+            historical analysis, forecasting and valuation methods.
+          </p>
+          <a class="project-link" href="https://github.com/umadevi-financial-analyst?tab=repositories" target="_blank" rel="noopener noreferrer">Explore project repositories ↗</a>
+        </div>
+
+        <div class="card">
+          <h3>Infosys – DCF Valuation</h3>
+          <p>
+            Company valuation project using the discounted cash
+            flow approach and financial analysis.
+          </p>
+          <a class="project-link" href="https://github.com/umadevi-financial-analyst?tab=repositories" target="_blank" rel="noopener noreferrer">Explore project repositories ↗</a>
+        </div>
+
+        <div class="card">
+          <h3>Sales Financial Performance Dashboard</h3>
+          <p>
+            Dashboard project focused on analysing sales performance
+            and presenting business insights.
+          </p>
+          <a class="project-link" href="https://github.com/umadevi-financial-analyst?tab=repositories" target="_blank" rel="noopener noreferrer">Explore project repositories ↗</a>
+        </div>
+
+        <div class="card">
+          <h3>Banking Operations Dashboard</h3>
+          <p>
+            Power BI dashboard using Power Query and DAX to
+            present banking operations metrics.
+          </p>
+          <a class="project-link" href="https://github.com/umadevi-financial-analyst/PowerBI-Banking-Operations-Analytics-Dashboard" target="_blank" rel="noopener noreferrer">View project on GitHub ↗</a>
+        </div>
+
+        <div class="card">
+          <h3>Banking Financial Modelling</h3>
+          <p>
+            Financial modelling work exploring banking-related
+            financial analysis and investment calculations.
+          </p>
+          <a class="project-link" href="https://github.com/umadevi-financial-analyst?tab=repositories" target="_blank" rel="noopener noreferrer">Explore project repositories ↗</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="card">
+        <h3>PGDM – Finance & Business Analytics</h3>
+        <p>GIBS Business School</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="container">
+      <h2 class="section-title">Certifications & Learning</h2>
+      <p class="section-intro">
+        Additional learning and practical exposure through professional courses and job simulations.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>Financial Analysis</h3>
+          <p>LinkedIn Learning</p>
+        </div>
+        <div class="card">
+          <h3>Strategic Financial Intelligence</h3>
+          <p>LinkedIn Learning</p>
+        </div>
+        <div class="card">
+          <h3>Investment Banking Job Simulation</h3>
+          <p>Bank of America – Forage</p>
+        </div>
+        <div class="card">
+          <h3>Investment Management Job Simulation</h3>
+          <p>Fidelity International – Forage</p>
+        </div>
+        <div class="card">
+          <h3>Introduction to Strategy Consulting</h3>
+          <p>BCG – Forage</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-panel">
+        <h2>Let's Connect</h2>
+        <p>
+          Open to connecting with finance professionals, learning
+          opportunities and relevant career discussions.
+        </p>
+        <p>Email:
+          <a href="mailto:pagadalaumadevi01@gmail.com">pagadalaumadevi01@gmail.com</a>
+        </p>
+        <p>LinkedIn:
+          <a href="https://www.linkedin.com/in/pagadala-umadevi/" target="_blank" rel="noopener noreferrer">Visit my LinkedIn profile</a>
+        </p>
+        <p>GitHub:
+          <a href="https://github.com/umadevi-financial-analyst" target="_blank" rel="noopener noreferrer">Explore my GitHub profile</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Pagadala Umadevi. Finance Portfolio.
+</footer>
+
+</body>
+</html>
